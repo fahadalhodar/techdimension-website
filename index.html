@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Dimension LLC | IT & Stationery Supplier in Oman</title>
+    <meta name="description" content="Tech Dimension LLC is an Omani company specialized in Information Technology (Hardware & Software) and Office Stationery.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS VARIABLES BASED ON YOUR BRAND LOGO */
+        :root {
+            --brand-red: #A32020;
+            --brand-dark: #0B1320;
+            --brand-white: #ffffff;
+            --brand-gray: #f4f4f4;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --font-en: 'Inter', sans-serif;
+            --font-ar: 'Cairo', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-en);
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--brand-white);
+            transition: all 0.3s ease;
+        }
+
+        /* RTL OVERRIDES FOR ARABIC */
+        html[dir="rtl"] body { font-family: var(--font-ar); }
+        html[dir="rtl"] .nav-links { flex-direction: row-reverse; }
+        html[dir="rtl"] .hero-content { text-align: right; }
+        html[dir="rtl"] .contact-info li { flex-direction: row-reverse; }
+        html[dir="rtl"] .about-card { border-left: none; border-right: 5px solid var(--brand-red); }
+
+        /* NAVIGATION */
+        header {
+            background-color: var(--brand-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* --- NEW LOGO STYLES --- */
+        .logo img {
+            height: 60px; /* Adjust this to make the logo bigger or smaller */
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--brand-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--brand-red); }
+
+        .lang-btn {
+            background-color: var(--brand-dark);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .lang-btn:hover { background-color: var(--brand-red); }
+
+        /* HERO SECTION */
+        .hero {
+            margin-top: 80px; /* Adjusted for the new logo size */
+            background: linear-gradient(135deg, var(--brand-dark) 0%, #1a2a40 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--brand-red);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #cccccc;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--brand-red);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .btn-primary:hover { background-color: #8a1a1a; }
+
+        /* ABOUT SECTION */
+        section { padding: 80px 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--brand-dark);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--brand-red);
+            margin: 15px auto 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .about-card {
+            background: var(--brand-gray);
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 5px solid var(--brand-red);
+        }
+
+        .about-card h3 { margin-bottom: 15px; color: var(--brand-dark); }
+
+        /* PRODUCTS SECTION */
+        .bg-light { background-color: var(--brand-gray); }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-category {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .product-category:hover { transform: translateY(-5px); }
+        
+        .product-category i {
+            font-size: 2.5rem;
+            color: var(--brand-red);
+            margin-bottom: 20px;
+        }
+
+        .product-category h3 { margin-bottom: 15px; color: var(--brand-dark); }
+        .product-category ul { list-style-type: none; color: var(--text-light); font-size: 0.95rem;}
+        .product-category li { margin-bottom: 8px; }
+        .product-category li::before {
+            content: "•"; color: var(--brand-red); font-weight: bold; display: inline-block; width: 1em;
+        }
+
+        /* CONTACT SECTION */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .contact-info i {
+            color: var(--brand-red);
+            font-size: 1.5rem;
+            width: 30px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .contact-form button {
+            background-color: var(--brand-red);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--brand-dark);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Simplified for prototype */
+            .hero h1 { font-size: 2rem; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .logo img { height: 45px; } /* Smaller logo on mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header>
+        <div class="nav-container">
+            <!-- YOUR NEW LOGO IMAGE GOES HERE -->
+            <a href="#home" class="logo">
+                <img src="logo.png" alt="Tech Dimension Logo">
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#home" data-en="Home" data-ar="الرئيسية">Home</a></li>
+                <li><a href="#about" data-en="About Us" data-ar="معلومات عنا">About Us</a></li>
+                <li><a href="#products" data-en="Products" data-ar="منتجاتنا">Products</a></li>
+                <li><a href="#contact" data-en="Contact" data-ar="اتصل بنا">Contact</a></li>
+                <li><button class="lang-btn" onclick="toggleLanguage()">عربي / EN</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 data-en="Your Trusted IT & Stationery Partner in Oman" data-ar="شريكك الموثوق لتقنية المعلومات والقرطاسيات في عمان">Your Trusted IT & Stationery Partner in Oman</h1>
+            <p data-en="Tech Dimension LLC supplies top-quality IT hardware, software, and office stationery with speed and reliability." data-ar="شركة البعد التقني ش م م توفر أجهزة وبرامج تقنية المعلومات والقرطاسيات المكتبية بأعلى جودة وسرعة.">Tech Dimension LLC supplies top-quality IT hardware, software, and office stationery with speed and reliability.</p>
+            <a href="#contact" class="btn-primary" data-en="Contact Us Today" data-ar="اتصل بنا اليوم">Contact Us Today</a>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="container">
+        <h2 class="section-title" data-en="About Us" data-ar="معلومات عنا">About Us</h2>
+        <div class="about-grid">
+            <div class="about-card">
+                <h3 data-en="Who We Are" data-ar="من نحن">Who We Are</h3>
+                <p data-en="Tech Dimension LLC is an Omani company established in 2016 as a subsidiary of Future Business Solutions. We are one of the local suppliers in Oman specialized in Information Technology (Hardware & Software) and Office Stationers." data-ar="شركة البعد التقني ش م م هي شركة عمانية تأسست عام 2016 كشركة تابعة لشركة حلول الأعمال المستقبلية. نحن أحد الموردين المحليين في عمان المتخصصين في تقنية المعلومات (الأجهزة والبرامج) والقرطاسيات.">Tech Dimension LLC is an Omani company established in 2016 as a subsidiary of Future Business Solutions. We are one of the local suppliers in Oman specialized in Information Technology (Hardware & Software) and Office Stationers.</p>
+            </div>
+            <div class="about-card">
+                <h3 data-en="Our Vision & Values" data-ar="رؤيتنا وقيمنا">Our Vision & Values</h3>
+                <p data-en="We strive to have a positive impact on the lives of our customers and our team, becoming market leaders in our field. We believe in being open, honest, and fair—doing things right, and doing them together." data-ar="نسعى لإحداث تأثير إيجابي على حياة عملائنا وفريقنا، وأن نصبح رواد السوق في مجالنا. نحن نؤمن بأن نكون منفتحين وصادقين وعادلين - نقوم بالأشياء بشكل صحيح، ونقوم بها معاً.">We strive to have a positive impact on the lives of our customers and our team, becoming market leaders in our field. We believe in being open, honest, and fair—doing things right, and doing them together.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section id="products" class="bg-light">
+        <div class="container">
+            <h2 class="section-title" data-en="Our Products & Services" data-ar="منتجاتنا وخدماتنا">Our Products & Services</h2>
+            <div class="products-grid">
+                
+                <div class="product-category">
+                    <i class="fa-solid fa-server"></i>
+                    <h3 data-en="IT Hardware & Servers" data-ar="أجهزة الكمبيوتر والخوادم">IT Hardware & Servers</h3>
+                    <ul>
+                        <li data-en="Computers, Laptops & AIO PC" data-ar="أجهزة الحاسوب المحمولة والمكتبية">Computers, Laptops & AIO PC</li>
+                        <li data-en="Servers & Storage" data-ar="الخوادم وأجهزة التخزين">Servers & Storage</li>
+                        <li data-en="Security & Surveillance Systems" data-ar="أنظمة الأمن والمراقبة">Security & Surveillance Systems</li>
+                        <li data-en="Smartphones & Tablets" data-ar="الهواتف الذكية والأجهزة اللوحية">Smartphones & Tablets</li>
+                    </ul>
+                </div>
+
+                <div class="product-category">
+                    <i class="fa-solid fa-network-wired"></i>
+                    <h3 data-en="Networking & Security" data-ar="الشبكات والأمن">Networking & Security</h3>
+                    <ul>
+                        <li data-en="Network Switches & Wi-Fi Routers" data-ar="مفاتيح الشبكة وأجهزة راوتر الواي فاي">Network Switches & Wi-Fi Routers</li>
+                        <li data-en="Firewalls & VPNs" data-ar="جدار الحماية وشبكات VPN">Firewalls & VPNs</li>
+                        <li data-en="Telephone Systems" data-ar="أنظمة الاتصال الهاتفي">Telephone Systems</li>
+                        <li data-en="Cables & Power Extensions" data-ar="الكابلات ونقاط التوصيل">Cables & Power Extensions</li>
+                    </ul>
+                </div>
+
+                <div class="product-category">
+                    <i class="fa-solid fa-keyboard"></i>
+                    <h3 data-en="Accessories & Peripherals" data-ar="الملحقات والأجهزة الطرفية">Accessories & Peripherals</h3>
+                    <ul>
+                        <li data-en="Keyboards, Mice & Docks" data-ar="لوحات المفاتيح والفأرات">Keyboards, Mice & Docks</li>
+                        <li data-en="Hard Disks & Flash Drives" data-ar="أقراص التخزين والفلاشات">Hard Disks & Flash Drives</li>
+                        <li data-en="Headphones & Speakers" data-ar="السماعات ومكبرات الصوت">Headphones & Speakers</li>
+                        <li data-en="Smartwatches & Robot Vacuums" data-ar="الساعات الذكية والمكانس الذكية">Smartwatches & Robot Vacuums</li>
+                    </ul>
+                </div>
+
+                <div class="product-category">
+                    <i class="fa-solid fa-pen-ruler"></i>
+                    <h3 data-en="Office Stationery" data-ar="القرطاسيات المكتبية">Office Stationery</h3>
+                    <ul>
+                        <li data-en="Computer Paper & Writing Pads" data-ar="أوراق الكمبيوتر وأوراق الكتابة">Computer Paper & Writing Pads</li>
+                        <li data-en="Pens, Pencils & Markers" data-ar="الأقلام والرصاص وأقلام التحديد">Pens, Pencils & Markers</li>
+                        <li data-en="Files, Box Files & Registers" data-ar="الملفات والصناديق والسجلات">Files, Box Files & Registers</li>
+                        <li data-en="Staplers, Punches & Calculators" data-ar="الدباسات والخرامات والآلات الحاسبة">Staplers, Punches & Calculators</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="container">
+        <h2 class="section-title" data-en="Contact Us" data-ar="اتصل بنا">Contact Us</h2>
+        <div class="contact-grid">
+            <div>
+                <h3 style="margin-bottom: 20px; color: var(--brand-dark);" data-en="Get in Touch" data-ar="تواصل معنا">Get in Touch</h3>
+                <ul class="contact-info">
+                    <li><i class="fa-solid fa-location-dot"></i> <span data-en="Al Ansab, Muscat, Sultanate of Oman" data-ar="الأنصب، مسقط، سلطنة عمان">Al Ansab, Muscat, Sultanate of Oman</span></li>
+                    <li><i class="fa-solid fa-phone"></i> <a href="tel:+96877331600" style="color: inherit; text-decoration: none;">+968 77331600</a></li>
+                    <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/96877331600" target="_blank" style="color: inherit; text-decoration: none;">+968 77331600</a></li>
+                    <li><i class="fa-solid fa-envelope"></i> <a href="mailto:info@techdimension.om" style="color: inherit; text-decoration: none;">info@techdimension.om</a></li>
+                </ul>
+            </div>
+            
+            <div class="contact-form">
+                <!-- Note: For a 100% free site, we use FormSubmit.co to send emails without a backend -->
+                <form action="https://formsubmit.co/info@techdimension.om" method="POST">
+                    <input type="text" name="name" placeholder="Your Name / الاسم" required>
+                    <input type="email" name="email" placeholder="Your Email / البريد الإلكتروني" required>
+                    <input type="text" name="company" placeholder="Company Name / اسم الشركة">
+                    <textarea name="message" rows="5" placeholder="Your Message / رسالتك" required></textarea>
+                    <button type="submit" data-en="Send Message" data-ar="إرسال الرسالة">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 Tech Dimension LLC. All rights reserved. | <span data-en="Designed for B2B Excellence" data-ar="مصمم للتميز في الأعمال">Designed for B2B Excellence</span></p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR LANGUAGE TOGGLE -->
+    <script>
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            const htmlRoot = document.getElementById('html-root');
+            const elements = document.querySelectorAll('[data-en]');
+            
+            if (currentLang === 'en') {
+                // Switch to Arabic
+                currentLang = 'ar';
+                htmlRoot.setAttribute('dir', 'rtl');
+                htmlRoot.setAttribute('lang', 'ar');
+                
+                elements.forEach(el => {
+                    el.textContent = el.getAttribute('data-ar');
+                });
+                
+                // Translate placeholders
+                document.querySelector('input[name="name"]').placeholder = "الاسم";
+                document.querySelector('input[name="email"]').placeholder = "البريد الإلكتروني";
+                document.querySelector('input[name="company"]').placeholder = "اسم الشركة";
+                document.querySelector('textarea[name="message"]').placeholder = "رسالتك";
+                
+            } else {
+                // Switch to English
+                currentLang = 'en';
+                htmlRoot.setAttribute('dir', 'ltr');
+                htmlRoot.setAttribute('lang', 'en');
+                
+                elements.forEach(el => {
+                    el.textContent = el.getAttribute('data-en');
+                });
+                
+                // Translate placeholders
+                document.querySelector('input[name="name"]').placeholder = "Your Name";
+                document.querySelector('input[name="email"]').placeholder = "Your Email";
+                document.querySelector('input[name="company"]').placeholder = "Company Name";
+                document.querySelector('textarea[name="message"]').placeholder = "Your Message";
+            }
+        }
+    </script>
+</body>
+</html>
