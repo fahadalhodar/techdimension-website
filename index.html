@@ -219,45 +219,7 @@
         .about-card h3 { font-size: 1.8rem; margin-bottom: 25px; font-weight: 300; }
         .about-card p { color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; }
 
-        /* PRODUCTS GRID */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
-        }
-
-        .product-card {
-            border: 1px solid var(--border-color);
-            padding: 50px 40px;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            background-color: var(--surface-dark);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .product-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at 10% 10%, rgba(163, 32, 32, 0.15), transparent 50%);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            z-index: 0;
-        }
-
-        .product-card:hover { border-color: var(--brand-red); transform: translateY(-8px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
-        .product-card:hover::before { opacity: 1; }
-
-        .product-card i { font-size: 2.5rem; color: var(--brand-red); margin-bottom: 30px; position: relative; z-index: 1; transition: transform 0.4s ease; }
-        .product-card:hover i { transform: scale(1.1); }
-
-        .product-card h3 { font-size: 1.5rem; margin-bottom: 25px; font-weight: 400; position: relative; z-index: 1; }
-        .product-card ul { list-style: none; position: relative; z-index: 1; }
-        .product-card li { margin-bottom: 15px; display: flex; align-items: center; font-size: 1rem; color: var(--text-muted); transition: color 0.3s ease; }
-        .product-card:hover li { color: var(--text-main); }
-        .product-card li::before { content: "→"; color: var(--brand-red); margin-right: 15px; font-size: 1.2rem; }
-
-        /* --- NEW EXPERTISE SECTION --- */
+        /* --- EXPERTISE SECTION (NOW ABOVE PRODUCTS) --- */
         .expertise-intro {
             color: var(--text-muted);
             font-size: 1.2rem;
@@ -342,6 +304,45 @@
             font-weight: 600;
         }
 
+        /* PRODUCTS GRID */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            border: 1px solid var(--border-color);
+            padding: 50px 40px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            background-color: var(--surface-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 10% 10%, rgba(163, 32, 32, 0.15), transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+        }
+
+        .product-card:hover { border-color: var(--brand-red); transform: translateY(-8px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+        .product-card:hover::before { opacity: 1; }
+
+        .product-card i { font-size: 2.5rem; color: var(--brand-red); margin-bottom: 30px; position: relative; z-index: 1; transition: transform 0.4s ease; }
+        .product-card:hover i { transform: scale(1.1); }
+
+        .product-card h3 { font-size: 1.5rem; margin-bottom: 25px; font-weight: 400; position: relative; z-index: 1; }
+        .product-card ul { list-style: none; position: relative; z-index: 1; }
+        .product-card li { margin-bottom: 15px; display: flex; align-items: center; font-size: 1rem; color: var(--text-muted); transition: color 0.3s ease; }
+        .product-card:hover li { color: var(--text-main); }
+        .product-card li::before { content: "→"; color: var(--brand-red); margin-right: 15px; font-size: 1.2rem; }
+
+
         /* CONTACT SECTION */
         .contact-grid {
             display: grid;
@@ -410,8 +411,8 @@
             <ul class="nav-links">
                 <li><a href="#home" data-en="Home" data-ar="الرئيسية">Home</a></li>
                 <li><a href="#about" data-en="About" data-ar="من نحن">About</a></li>
-                <li><a href="#products" data-en="Products" data-ar="المنتجات">Products</a></li>
                 <li><a href="#expertise" data-en="Expertise" data-ar="الخبرات">Expertise</a></li>
+                <li><a href="#products" data-en="Products" data-ar="المنتجات">Products</a></li>
                 <li><a href="#contact" data-en="Contact" data-ar="اتصل بنا">Contact</a></li>
                 <li><button class="lang-btn" onclick="toggleLanguage()">عربي / EN</button></li>
             </ul>
@@ -449,7 +450,48 @@
         </div>
     </section>
 
-    <!-- PRODUCTS SECTION -->
+    <!-- EXPERTISE SECTION (MOVED ABOVE PRODUCTS) -->
+    <section id="expertise">
+        <div class="section-header reveal" data-en="IT EXPERTISE & STAFFING" data-ar="خبرات وتوظيف تقنية المعلومات">IT EXPERTISE & STAFFING</div>
+        <h2 class="section-title reveal delay-1" data-en="Expert professionals, deployed your way." data-ar="خبراء محترفون، يتم توظيفهم بالطريقة التي تناسبك.">Expert professionals, deployed your way.</h2>
+        
+        <p class="expertise-intro reveal delay-2" data-en="Beyond supplying hardware, we provide dedicated IT experts to manage your infrastructure, secure your data, and support your team. We offer flexible staffing models to suit your operational needs." data-ar="بعيداً عن توريد الأجهزة، نحن نوفر خبراء تقنية معلومات مخصصين لإدارة البنية التحتية الخاصة بك، وتأمين بياناتك، ودعم فريقك. نحن نقدم نماذج توظيف مرنة تناسب احتياجاتك التشغيلية.">Beyond supplying hardware, we provide dedicated IT experts to manage your infrastructure, secure your data, and support your team. We offer flexible staffing models to suit your operational needs.</p>
+
+        <div class="expertise-grid">
+            <div class="expertise-card reveal delay-1">
+                <i class="fa-solid fa-headset"></i>
+                <h3 data-en="IT Support" data-ar="الدعم الفني">IT Support</h3>
+                <p data-en="On-demand troubleshooting, hardware maintenance, and end-user support to keep your business running smoothly." data-ar="استكشاف الأخطاء وإصلاحها عند الطلب، وصيانة الأجهزة، ودعم المستخدم النهائي للحفاظ على سير عملك بسلاسة.">On-demand troubleshooting, hardware maintenance, and end-user support to keep your business running smoothly.</p>
+            </div>
+            
+            <div class="expertise-card reveal delay-2">
+                <i class="fa-solid fa-network-wired"></i>
+                <h3 data-en="Network Management" data-ar="إدارة الشبكات">Network Management</h3>
+                <p data-en="Design, deployment, and ongoing management of your local and wide-area networks for maximum uptime." data-ar="تصميم ونشر وإدارة مستمرة لشبكاتك المحلية والواسعة لتحقيق أقصى قدر من وقت التشغيل.">Design, deployment, and ongoing management of your local and wide-area networks for maximum uptime.</p>
+            </div>
+
+            <div class="expertise-card reveal delay-3">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3 data-en="Cyber Security" data-ar="الأمن السيبراني">Cyber Security</h3>
+                <p data-en="Protecting your digital assets with advanced threat detection, firewall management, and security audits." data-ar="حماية أصولك الرقمية من خلال الكشف المتقدم عن التهديدات وإدارة جدار الحماية ومراجعات الأمن.">Protecting your digital assets with advanced threat detection, firewall management, and security audits.</p>
+            </div>
+        </div>
+
+        <!-- WORK MODEL HIGHLIGHT -->
+        <div class="work-model-box reveal delay-4">
+            <div class="work-model-text">
+                <h4 data-en="Flexible Staffing Models" data-ar="نماذج توظيف مرنة">Flexible Staffing Models</h4>
+                <p data-en="We adapt to your schedule and location requirements." data-ar="نحن نتكيف مع متطلبات الجدول الزمني والموقع الخاص بك.">We adapt to your schedule and location requirements.</p>
+            </div>
+            <div class="work-model-tags">
+                <span class="work-tag" data-en="Full-time" data-ar="دوام كامل">Full-time</span>
+                <span class="work-tag" data-en="Part-time" data-ar="دوام جزئي">Part-time</span>
+                <span class="work-tag" data-en="Hybrid" data-ar="هجين (عن بعد ومكتب)">Hybrid</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION (NOW BELOW EXPERTISE) -->
     <section id="products">
         <div class="section-header reveal" data-en="OUR CAPABILITIES" data-ar="قدراتنا">OUR CAPABILITIES</div>
         <h2 class="section-title reveal delay-1" data-en="Products & Solutions built for demanding environments." data-ar="منتجات وحلول مصممة للبيئات الصعبة.">Products & Solutions built for demanding environments.</h2>
@@ -497,47 +539,6 @@
                     <li data-en="Files, Box Files & Registers" data-ar="الملفات والصناديق والسجلات">Files, Box Files & Registers</li>
                     <li data-en="Staplers, Punches & Calculators" data-ar="الدباسات والخرامات والآلات الحاسبة">Staplers, Punches & Calculators</li>
                 </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- EXPERTISE SECTION (NEW) -->
-    <section id="expertise">
-        <div class="section-header reveal" data-en="IT EXPERTISE & STAFFING" data-ar="خبرات وتوظيف تقنية المعلومات">IT EXPERTISE & STAFFING</div>
-        <h2 class="section-title reveal delay-1" data-en="Expert professionals, deployed your way." data-ar="خبراء محترفون، يتم توظيفهم بالطريقة التي تناسبك.">Expert professionals, deployed your way.</h2>
-        
-        <p class="expertise-intro reveal delay-2" data-en="Beyond supplying hardware, we provide dedicated IT experts to manage your infrastructure, secure your data, and support your team. We offer flexible staffing models to suit your operational needs." data-ar="بعيداً عن توريد الأجهزة، نحن نوفر خبراء تقنية معلومات مخصصين لإدارة البنية التحتية الخاصة بك، وتأمين بياناتك، ودعم فريقك. نحن نقدم نماذج توظيف مرنة تناسب احتياجاتك التشغيلية.">Beyond supplying hardware, we provide dedicated IT experts to manage your infrastructure, secure your data, and support your team. We offer flexible staffing models to suit your operational needs.</p>
-
-        <div class="expertise-grid">
-            <div class="expertise-card reveal delay-1">
-                <i class="fa-solid fa-headset"></i>
-                <h3 data-en="IT Support" data-ar="الدعم الفني">IT Support</h3>
-                <p data-en="On-demand troubleshooting, hardware maintenance, and end-user support to keep your business running smoothly." data-ar="استكشاف الأخطاء وإصلاحها عند الطلب، وصيانة الأجهزة، ودعم المستخدم النهائي للحفاظ على سير عملك بسلاسة.">On-demand troubleshooting, hardware maintenance, and end-user support to keep your business running smoothly.</p>
-            </div>
-            
-            <div class="expertise-card reveal delay-2">
-                <i class="fa-solid fa-network-wired"></i>
-                <h3 data-en="Network Management" data-ar="إدارة الشبكات">Network Management</h3>
-                <p data-en="Design, deployment, and ongoing management of your local and wide-area networks for maximum uptime." data-ar="تصميم ونشر وإدارة مستمرة لشبكاتك المحلية والواسعة لتحقيق أقصى قدر من وقت التشغيل.">Design, deployment, and ongoing management of your local and wide-area networks for maximum uptime.</p>
-            </div>
-
-            <div class="expertise-card reveal delay-3">
-                <i class="fa-solid fa-shield-halved"></i>
-                <h3 data-en="Cyber Security" data-ar="الأمن السيبراني">Cyber Security</h3>
-                <p data-en="Protecting your digital assets with advanced threat detection, firewall management, and security audits." data-ar="حماية أصولك الرقمية من خلال الكشف المتقدم عن التهديدات وإدارة جدار الحماية ومراجعات الأمن.">Protecting your digital assets with advanced threat detection, firewall management, and security audits.</p>
-            </div>
-        </div>
-
-        <!-- WORK MODEL HIGHLIGHT -->
-        <div class="work-model-box reveal delay-4">
-            <div class="work-model-text">
-                <h4 data-en="Flexible Staffing Models" data-ar="نماذج توظيف مرنة">Flexible Staffing Models</h4>
-                <p data-en="We adapt to your schedule and location requirements." data-ar="نحن نتكيف مع متطلبات الجدول الزمني والموقع الخاص بك.">We adapt to your schedule and location requirements.</p>
-            </div>
-            <div class="work-model-tags">
-                <span class="work-tag" data-en="Full-time" data-ar="دوام كامل">Full-time</span>
-                <span class="work-tag" data-en="Part-time" data-ar="دوام جزئي">Part-time</span>
-                <span class="work-tag" data-en="Hybrid" data-ar="هجين (عن بعد ومكتب)">Hybrid</span>
             </div>
         </div>
     </section>
