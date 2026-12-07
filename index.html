@@ -189,13 +189,14 @@
         /* GENERAL SECTION STYLES */
         section { padding: 150px 40px; max-width: 1400px; margin: 0 auto; }
         
+        /* --- UPDATED RED SECTION HEADERS --- */
         .section-header {
-            font-size: 0.8rem;
+            font-size: 1.4rem; /* Made bigger */
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 3px; /* Wider spacing for premium look */
             color: var(--brand-red);
-            margin-bottom: 30px;
-            font-weight: 600;
+            margin-bottom: 20px;
+            font-weight: 700; /* Bolder */
         }
 
         .section-title {
@@ -219,7 +220,7 @@
         .about-card h3 { font-size: 1.8rem; margin-bottom: 25px; font-weight: 300; }
         .about-card p { color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; }
 
-        /* --- EXPERTISE SECTION (NOW ABOVE PRODUCTS) --- */
+        /* EXPERTISE SECTION */
         .expertise-intro {
             color: var(--text-muted);
             font-size: 1.2rem;
@@ -342,7 +343,6 @@
         .product-card:hover li { color: var(--text-main); }
         .product-card li::before { content: "→"; color: var(--brand-red); margin-right: 15px; font-size: 1.2rem; }
 
-
         /* CONTACT SECTION */
         .contact-grid {
             display: grid;
@@ -408,6 +408,7 @@
             <a href="#home" class="logo">
                 <img src="logo.png" alt="Tech Dimension Logo">
             </a>
+            <!-- RE-ARRANGED NAVIGATION MENU -->
             <ul class="nav-links">
                 <li><a href="#home" data-en="Home" data-ar="الرئيسية">Home</a></li>
                 <li><a href="#about" data-en="About" data-ar="من نحن">About</a></li>
@@ -450,7 +451,7 @@
         </div>
     </section>
 
-    <!-- EXPERTISE SECTION (MOVED ABOVE PRODUCTS) -->
+    <!-- EXPERTISE SECTION -->
     <section id="expertise">
         <div class="section-header reveal" data-en="IT EXPERTISE & STAFFING" data-ar="خبرات وتوظيف تقنية المعلومات">IT EXPERTISE & STAFFING</div>
         <h2 class="section-title reveal delay-1" data-en="Expert professionals, deployed your way." data-ar="خبراء محترفون، يتم توظيفهم بالطريقة التي تناسبك.">Expert professionals, deployed your way.</h2>
@@ -491,7 +492,7 @@
         </div>
     </section>
 
-    <!-- PRODUCTS SECTION (NOW BELOW EXPERTISE) -->
+    <!-- PRODUCTS SECTION -->
     <section id="products">
         <div class="section-header reveal" data-en="OUR CAPABILITIES" data-ar="قدراتنا">OUR CAPABILITIES</div>
         <h2 class="section-title reveal delay-1" data-en="Products & Solutions built for demanding environments." data-ar="منتجات وحلول مصممة للبيئات الصعبة.">Products & Solutions built for demanding environments.</h2>
