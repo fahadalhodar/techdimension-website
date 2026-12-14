@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tech Dimension LLC | ICT Solutions in Oman – Networking, Cybersecurity, Software & ERP</title>
+<title>TECH DIMENSION LLC</title>
 <meta name="description" content="Tech Dimension LLC is an Omani ICT company in Al Ansab, Muscat. Networking & infrastructure, cybersecurity & CCTV, software development, ERP, IT support & AMC, and IT supply across 7 governorates.">
 <meta name="keywords" content="IT company Oman, ICT Muscat, structured cabling Oman, network installation Muscat, CCTV Oman, firewall Oman, ERP Oman, AMC IT support Muscat, Tech Dimension, البعد التقني">
 <link rel="canonical" href="https://www.techdimension.om/">
@@ -18,8 +18,8 @@
 <meta property="og:image" content="https://www.techdimension.om/logo.png">
 <meta name="twitter:card" content="summary">
 
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <!-- Fonts & icons -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -95,7 +95,18 @@ html[dir="rtl"] .h2{letter-spacing:0;line-height:1.4}
 header{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 header.scrolled{background:rgba(10,10,12,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:12px}
 .logo img{height:44px;width:auto}
+.logo span{font:800 1.05rem/1 var(--font-en);letter-spacing:.14em;color:#fff;white-space:nowrap;direction:ltr}
+.logo span b{color:var(--red-2);font-weight:800}
+@media (max-width:600px){
+  .container{padding:0 18px}
+  .logo img{height:36px}
+  .logo span{font-size:.8rem;letter-spacing:.05em}
+  .nav-actions{gap:8px}
+  .lang-btn{padding:6px 11px;font-size:.8rem}
+  .menu-btn{width:40px;height:40px}
+}
 .nav-links{display:flex;align-items:center;gap:30px;list-style:none}
 .nav-links a{font-size:.86rem;font-weight:600;color:#d6d6dc;transition:color .2s;position:relative}
 html[dir="rtl"] .nav-links a{font-size:1rem}
@@ -334,7 +345,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 30px}
 html[dir="rtl"] .foot h5{letter-spacing:0;font-size:1rem}
 .foot ul{list-style:none;display:grid;gap:8px}
 .foot a:hover{color:#fff}
-.foot img{height:42px;margin-bottom:16px}
+.foot .logo{margin-bottom:18px}
 .copy{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#6d6d78;font-size:.84rem}
 @media (max-width:760px){.foot{grid-template-columns:1fr}}
 
@@ -386,7 +397,7 @@ html[dir="rtl"] .progress{left:auto;right:0}
 <!-- =====================  HEADER  ===================== -->
 <header id="header">
   <div class="container nav">
-    <a href="#home" class="logo" aria-label="Tech Dimension home"><img src="logo.png" alt="Tech Dimension LLC logo" width="133" height="44"></a>
+    <a href="#home" class="logo" aria-label="Tech Dimension LLC home"><img src="logo.png" alt="Tech Dimension LLC logo" width="133" height="44"></a>
 
     <ul class="nav-links" id="navLinks">
       <li><a href="#about" data-ar="من نحن">About</a></li>
@@ -481,7 +492,7 @@ html[dir="rtl"] .progress{left:auto;right:0}
 
     <div class="services stagger">
       <article class="service">
-        <div class="service-top"><div class="icon"><i class="fa-solid fa-network-wired"></i></div><span class="num">1</span></div>
+        <div class="service-top"><div class="icon"><i class="fa-solid fa-network-wired"></i></div><span class="num">01</span></div>
         <h3 data-ar="الشبكات والبنية التحتية">Networking &amp; Infrastructure</h3>
         <ul>
           <li data-ar="الكابلات الهيكلية ونقاط البيانات">Structured cabling &amp; data points</li>
@@ -491,7 +502,7 @@ html[dir="rtl"] .progress{left:auto;right:0}
         </ul>
       </article>
       <article class="service">
-        <div class="service-top"><div class="icon"><i class="fa-solid fa-shield-halved"></i></div><span class="num">2</span></div>
+        <div class="service-top"><div class="icon"><i class="fa-solid fa-shield-halved"></i></div><span class="num">02</span></div>
         <h3 data-ar="الأمن السيبراني والمراقبة">Cybersecurity &amp; Surveillance</h3>
         <ul>
           <li data-ar="الجدران النارية من الجيل التالي">Next-generation firewalls</li>
@@ -501,7 +512,7 @@ html[dir="rtl"] .progress{left:auto;right:0}
         </ul>
       </article>
       <article class="service">
-        <div class="service-top"><div class="icon"><i class="fa-solid fa-code"></i></div><span class="num">3</span></div>
+        <div class="service-top"><div class="icon"><i class="fa-solid fa-code"></i></div><span class="num">03</span></div>
         <h3 data-ar="تطوير البرمجيات">Software Development</h3>
         <ul>
           <li data-ar="تطبيقات ويب وأنظمة أعمال مخصصة">Custom web &amp; business applications</li>
@@ -511,7 +522,7 @@ html[dir="rtl"] .progress{left:auto;right:0}
         </ul>
       </article>
       <article class="service">
-        <div class="service-top"><div class="icon"><i class="fa-solid fa-diagram-project"></i></div><span class="num">4</span></div>
+        <div class="service-top"><div class="icon"><i class="fa-solid fa-diagram-project"></i></div><span class="num">04</span></div>
         <h3 data-ar="تنفيذ ودعم أنظمة ERP">ERP Implementation &amp; Support</h3>
         <ul>
           <li data-ar="تحليل المتطلبات ورسم الإجراءات">Requirements &amp; process mapping</li>
@@ -521,7 +532,7 @@ html[dir="rtl"] .progress{left:auto;right:0}
         </ul>
       </article>
       <article class="service">
-        <div class="service-top"><div class="icon"><i class="fa-solid fa-headset"></i></div><span class="num">5</span></div>
+        <div class="service-top"><div class="icon"><i class="fa-solid fa-headset"></i></div><span class="num">05</span></div>
         <h3 data-ar="الدعم الفني وعقود الصيانة">IT Support &amp; AMC</h3>
         <ul>
           <li data-ar="الدعم الفني وحل الأعطال في الموقع">Helpdesk &amp; on-site troubleshooting</li>
@@ -531,7 +542,7 @@ html[dir="rtl"] .progress{left:auto;right:0}
         </ul>
       </article>
       <article class="service">
-        <div class="service-top"><div class="icon"><i class="fa-solid fa-laptop"></i></div><span class="num">6</span></div>
+        <div class="service-top"><div class="icon"><i class="fa-solid fa-laptop"></i></div><span class="num">06</span></div>
         <h3 data-ar="توريد الأجهزة والقرطاسية المكتبية">IT Supply &amp; Office Stationery</h3>
         <ul>
           <li data-ar="أجهزة الحاسوب المحمولة والمكتبية والخوادم">Laptops, desktops &amp; servers</li>
@@ -767,7 +778,7 @@ html[dir="rtl"] .progress{left:auto;right:0}
   <div class="container">
     <div class="foot">
       <div>
-        <img src="logo.png" alt="Tech Dimension LLC" width="127" height="42">
+        <a href="#home" class="logo"><img src="logo.png" alt="Tech Dimension LLC" width="127" height="42"></a>
         <p data-ar="شركة البعد التقني ش.م.م — شريكك الموثوق في تقنية المعلومات، من التصميم إلى الدعم.">Tech Dimension LLC — your reliable ICT partner, from design to support.</p>
       </div>
       <div>
@@ -809,7 +820,7 @@ html[dir="rtl"] .progress{left:auto;right:0}
 
   var meta = {
     en:{title:document.title, desc:document.querySelector('meta[name=description]').content, btn:'العربية'},
-    ar:{title:'شركة البعد التقني | حلول تقنية المعلومات والاتصالات في عُمان',
+    ar:{title:'TECH DIMENSION LLC',
         desc:'شركة البعد التقني ش.م.م شركة عُمانية لتقنية المعلومات في الأنصب، مسقط: الشبكات، الأمن السيبراني والمراقبة، تطوير البرمجيات، أنظمة ERP، الدعم الفني وعقود الصيانة، وتوريد الأجهزة.',
         btn:'English'}
   };
